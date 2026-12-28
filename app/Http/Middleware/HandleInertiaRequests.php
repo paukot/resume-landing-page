@@ -25,25 +25,4 @@ class HandleInertiaRequests extends Middleware
     {
         return parent::version($request);
     }
-
-    /**
-     * Define the props that are shared by default.
-     *
-     * @see https://inertiajs.com/shared-data
-     *
-     * @return array<string, mixed>
-     */
-    public function share(Request $request): array
-    {
-        return [
-            ...parent::share($request),
-            'name' => config('app.name'),
-            'locale' => app()->getLocale(),
-            'locales' => config('app.locales'),
-            'auth' => [
-                'user' => $request->user(),
-            ],
-            'translations' => trans('ui'),
-        ];
-    }
 }

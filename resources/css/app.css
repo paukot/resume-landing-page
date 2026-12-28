@@ -1,345 +1,424 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Soft Dusk tokens. Source of truth: DESIGN.md */
+:root {
+    /* Width of the main image on a project page. */
+    --slide: min(80vw, 860px, 62svh * 16 / 9);
 
-@custom-variant dark (&:where(.dark, .dark *));
+    --bg-ground: #191724;
+    --bg-surface: #1f1d2e;
+    --bg-elevated: #26233a;
+    --ink-primary: #eae6f5;
+    --ink-secondary: #a6a0c2;
+    /* 4.06:1 on the ground colour, so decorative punctuation only. */
+    --ink-muted: #7b7596;
+    --border-soft: rgba(234, 230, 245, 0.08);
+    --border-hover: rgba(235, 188, 186, 0.28);
+    --accent-rose: #ebbcba;
+    --accent-pass: #9ee0b8;
+    --satin-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --ease-silk: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 @theme inline {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, Helvetica, Arial,
-        sans-serif;
+    --color-ground: var(--bg-ground);
+    --color-surface: var(--bg-surface);
+    --color-elevated: var(--bg-elevated);
+    --color-ink: var(--ink-primary);
+    --color-ink-soft: var(--ink-secondary);
+    --color-ink-muted: var(--ink-muted);
+    --color-soft: var(--border-soft);
+    --color-rose: var(--accent-rose);
+    --color-pass: var(--accent-pass);
+
+    /* Defined by the @fonts directive (see vite.config.ts). */
+    --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+    --radius-card: 18px;
+    --radius-panel: 10px;
 }
 
-@theme {
-    /*
-     * Neutrals: zinc lightness steps kept 1:1 (so text / hover contrast is
-     * unchanged), tinted toward lavender.
-     */
-    --color-zinc-50: oklch(0.985 0.006 295);
-    --color-zinc-100: oklch(0.967 0.011 295);
-    --color-zinc-200: oklch(0.92 0.018 295);
-    --color-zinc-300: oklch(0.871 0.025 295);
-    --color-zinc-400: oklch(0.705 0.034 293);
-    --color-zinc-500: oklch(0.552 0.036 292);
-    --color-zinc-600: oklch(0.442 0.036 292);
-    --color-zinc-700: oklch(0.37 0.034 292);
-    --color-zinc-800: oklch(0.274 0.03 292);
-    --color-zinc-900: oklch(0.21 0.026 292);
-    --color-zinc-950: oklch(0.141 0.02 292);
-
-    /* Lavender accent */
-    --color-lavender-50: oklch(0.977 0.014 300);
-    --color-lavender-100: oklch(0.946 0.03 300);
-    --color-lavender-200: oklch(0.894 0.058 300);
-    --color-lavender-300: oklch(0.827 0.094 300);
-    --color-lavender-400: oklch(0.73 0.135 298);
-    --color-lavender-500: oklch(0.636 0.165 296);
-    --color-lavender-600: oklch(0.55 0.18 294);
-    --color-lavender-700: oklch(0.48 0.17 293);
-    --color-lavender-800: oklch(0.41 0.14 293);
-    --color-lavender-900: oklch(0.34 0.11 293);
-    --color-lavender-950: oklch(0.25 0.08 293);
-
-    --color-canvas: oklch(0.958 0.016 298);
-    --shadow-card:
-        0 1px 2px rgb(46 16 101 / 0.07), 0 12px 28px -14px rgb(46 16 101 / 0.22);
-    --shadow-card-hover:
-        0 2px 4px rgb(46 16 101 / 0.08), 0 20px 40px -16px rgb(46 16 101 / 0.3);
-    --color-brand-from: oklch(0.66 0.16 330);
-    --color-brand-via: oklch(0.6 0.17 300);
-    --color-brand-to: oklch(0.52 0.19 278);
-}
-
-:root {
-    /* Fixed navbar height; also the scroll offset for in-page links. */
-    --nav-height: 4rem;
-    --gradient-brand: linear-gradient(
-        100deg,
-        var(--color-brand-from),
-        var(--color-brand-via) 50%,
-        var(--color-brand-to)
-    );
-}
-
-html {
-    scroll-padding-top: var(--nav-height);
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: var(--color-canvas);
-}
-
-.dark body {
-    background-color: var(--color-zinc-950);
-}
-
-@utility text-gradient {
-    background-image: var(--gradient-brand);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-}
-
-@utility bg-brand {
-    background-image: var(--gradient-brand);
-}
-
-/*
- * Hero backdrop: one soft, static wash of colour from the top edge.
- * No patterns, no moving blobs.
- */
-.hero-wash {
-    background:
-        radial-gradient(
-            45% 50% at 20% 0%,
-            color-mix(in oklch, var(--color-brand-from) 22%, transparent),
-            transparent 70%
-        ),
-        radial-gradient(
-            45% 50% at 80% 0%,
-            color-mix(in oklch, var(--color-brand-to) 18%, transparent),
-            transparent 70%
-        ),
-        radial-gradient(
-            60% 60% at 50% 0%,
-            color-mix(in oklch, var(--color-brand-via) 30%, transparent),
-            transparent 75%
-        ),
-        linear-gradient(to bottom, var(--color-white), var(--color-canvas));
-}
-
-.dark .hero-wash {
-    background:
-        radial-gradient(
-            60% 55% at 50% 0%,
-            color-mix(in oklch, var(--color-brand-via) 14%, transparent),
-            transparent 70%
-        ),
-        linear-gradient(to bottom, var(--color-zinc-900), var(--color-zinc-950));
-}
-
-/* Card with a gradient border that lights up on hover / focus */
-.card-glow {
-    position: relative;
-    isolation: isolate;
-}
-
-.card-glow::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: var(--gradient-brand);
-    mask:
-        linear-gradient(#000 0 0) content-box,
-        linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 300ms ease;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.card-glow:hover::before,
-.card-glow:focus-visible::before,
-.card-glow:focus-within::before {
-    opacity: 1;
-}
-
-/* Cursor-following highlight, position driven by v-spotlight */
-.spotlight::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-        420px circle at var(--x, 50%) var(--y, 50%),
-        color-mix(in oklch, var(--color-brand-via) 10%, transparent),
-        transparent 45%
-    );
-    opacity: 0;
-    transition: opacity 300ms ease;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.spotlight:hover::after {
-    opacity: 1;
-}
-
-/*
- * Buttons: one solid accent colour, colour-only hover states.
- * Sizing (padding / text size) stays in the markup.
- */
-@layer components {
-    .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        border-radius: 9999px;
-        border: 1px solid transparent;
-        font-weight: 600;
-        cursor: pointer;
-        transition:
-            background-color 150ms ease,
-            border-color 150ms ease,
-            color 150ms ease;
-
-        &:focus-visible {
-            outline: 2px solid var(--color-lavender-500);
-            outline-offset: 2px;
-        }
-    }
-
-    .btn-primary {
-        background-color: var(--color-lavender-600);
-        color: var(--color-white);
-
-        &:hover {
-            background-color: var(--color-lavender-700);
-        }
-    }
-
-    .btn-secondary {
-        border-color: var(--color-lavender-300);
-        background-color: var(--color-white);
-        color: var(--color-zinc-900);
-
-        &:hover {
-            border-color: var(--color-lavender-400);
-            background-color: var(--color-lavender-50);
-            color: var(--color-lavender-800);
-        }
-    }
-
-    .btn-ghost {
-        color: var(--color-zinc-600);
-
-        &:hover {
-            background-color: var(--color-lavender-100);
-            color: var(--color-lavender-800);
-        }
-    }
-
-    .dark .btn-primary {
-        background-color: var(--color-lavender-300);
-        color: var(--color-lavender-950);
-
-        &:hover {
-            background-color: var(--color-lavender-200);
-        }
-    }
-
-    .dark .btn-secondary {
-        border-color: rgb(255 255 255 / 0.15);
-        background-color: transparent;
-        color: var(--color-zinc-100);
-
-        &:hover {
-            border-color: var(--color-lavender-400);
-            background-color: color-mix(
-                in oklch,
-                var(--color-lavender-400) 10%,
-                transparent
-            );
-        }
-    }
-
-    .dark .btn-ghost {
-        color: var(--color-zinc-400);
-
-        &:hover {
-            background-color: color-mix(
-                in oklch,
-                var(--color-lavender-400) 12%,
-                transparent
-            );
-            color: var(--color-lavender-200);
-        }
-    }
-}
-
-/* Horizontal scroller without a visible scrollbar */
-@utility no-scrollbar {
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-        display: none;
-    }
-}
-
-/* Scroll reveal, toggled by v-reveal */
-.reveal {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-    transition:
-        opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
-        transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal.is-revealed {
-    opacity: 1;
-    transform: none;
-}
-
-/* Infinite skills marquee */
-.marquee {
-    mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 10%,
-        black 90%,
-        transparent
-    );
-}
-
-.marquee-track {
-    animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-    animation-play-state: paused;
-}
-
-@keyframes marquee {
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
     html {
-        scroll-behavior: auto;
+        color-scheme: dark;
+        background-color: var(--bg-ground);
     }
 
-    .marquee-track {
-        animation: none;
+    body {
+        position: relative;
+        min-height: 100dvh;
+        overflow-x: clip;
+        color: var(--ink-primary);
+        font-size: 0.96875rem;
+        line-height: 1.65;
+        /* Even line lengths, so no word ends up alone on the last line. */
+        text-wrap: balance;
     }
 
-    .reveal {
+    /* Film grain at 2% opacity. */
+    body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0.02;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-pass);
+        outline-offset: 4px;
+        border-radius: 4px;
+    }
+
+    ::selection {
+        color: var(--bg-ground);
+        background-color: var(--accent-rose);
+    }
+}
+
+@utility font-display {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    font-variation-settings: 'SOFT' 100;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+
+    /* inline-block keeps hyphenated phrases such as "end-to-end" on one line. */
+    & em {
+        display: inline-block;
+        color: var(--accent-rose);
+        font-style: italic;
+        /* WONK 0 swaps the curled b, d, h, k and l, whose hooks hang over the next letter, for straight ones. */
+        font-variation-settings:
+            'SOFT' 100,
+            'WONK' 0;
+        letter-spacing: 0.01em;
+
+        /* Italic letters lean past their own box, so leave room before the upright text that follows. */
+        margin-inline-end: 0.08em;
+    }
+}
+
+@utility page-frame {
+    width: 100%;
+    max-width: calc(1080px + 2 * 48px);
+    margin-inline: auto;
+    padding-inline: 20px;
+
+    @media (width >= 48rem) {
+        padding-inline: 48px;
+    }
+}
+
+@utility section-gap {
+    padding-top: 104px;
+
+    @media (width >= 48rem) {
+        padding-top: 152px;
+    }
+}
+
+/* Dims the hero strands behind the text: everywhere on phones, on the left on wide screens. */
+@utility strands-fade {
+    opacity: 0.5;
+
+    @media (width >= 48rem) {
         opacity: 1;
-        transform: none;
+        mask-image: linear-gradient(
+            to right,
+            rgb(0 0 0 / 0.16) 45%,
+            rgb(0 0 0 / 1) 76%
+        );
+    }
+}
+
+@utility satin-card {
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    background-color: var(--bg-surface);
+    box-shadow: var(--satin-highlight);
+    transition:
+        transform var(--ease-silk),
+        scale var(--ease-silk),
+        border-color var(--ease-silk);
+
+    @media (hover: hover) {
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+        }
+    }
+}
+
+@utility btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.625rem 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color var(--ease-silk),
+        border-color var(--ease-silk),
+        scale var(--ease-silk);
+
+    &:active {
+        scale: 0.96;
+    }
+
+    &[aria-disabled='true'] {
+        opacity: 0.4;
+        cursor: default;
+        scale: none;
+    }
+
+    &:focus-visible {
+        border-radius: 999px;
+    }
+}
+
+@utility btn-primary {
+    color: var(--bg-ground);
+    background-color: var(--accent-rose);
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--accent-rose), white 18%);
+    }
+}
+
+@utility btn-secondary {
+    color: var(--ink-primary);
+    border-color: var(--border-soft);
+    background-color: var(--bg-surface);
+    box-shadow: var(--satin-highlight);
+
+    &:hover {
+        border-color: var(--border-hover);
+        background-color: var(--bg-elevated);
+    }
+}
+
+@utility text-link {
+    color: var(--ink-secondary);
+    transition: color var(--ease-silk);
+
+    &:hover {
+        color: var(--accent-rose);
+    }
+}
+
+/* Content written in the admin's rich editor. */
+@utility rich-text {
+    max-width: 60ch;
+    color: var(--ink-secondary);
+
+    /* Browsers only balance short paragraphs, and narrow phones push these past the limit. */
+    @media (width < 30rem) {
+        text-wrap: pretty;
+    }
+
+    & > * + * {
+        margin-top: 1rem;
+    }
+
+    & strong {
+        color: var(--ink-primary);
+        font-weight: 500;
+    }
+
+    & em {
+        margin-inline-end: 0.08em;
+    }
+
+    & a {
+        color: var(--ink-primary);
+        text-decoration: underline;
+        text-decoration-color: var(--accent-rose);
+        text-underline-offset: 0.2em;
+    }
+
+    & a:hover {
+        color: var(--accent-rose);
+    }
+
+    & code {
+        color: var(--ink-primary);
+        font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+        font-size: 0.875em;
+    }
+
+    & ul,
+    & ol {
+        padding-left: 1.25rem;
+    }
+
+    & ul {
+        list-style: disc;
+    }
+
+    & ol {
+        list-style: decimal;
+    }
+
+    & li + li {
+        margin-top: 0.375rem;
+    }
+
+    & li::marker {
+        color: var(--ink-muted);
+    }
+
+    & blockquote {
+        color: var(--ink-primary);
+        font-style: italic;
+    }
+}
+
+/* The active image sits in the middle at full size. Its neighbours are smaller, softer and tucked in beside it. */
+@utility gallery-track {
+    display: flex;
+    width: max-content;
+    margin-left: calc(50% - var(--slide) / 2);
+    translate: calc(var(--active) * var(--slide) * -1 + var(--dragged)) 0;
+    transition: translate 700ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-dragged {
         transition: none;
     }
 }
 
-@media print {
-    body {
-        background: white !important;
-        color: black !important;
+@utility gallery-slide {
+    width: var(--slide);
+    flex-shrink: 0;
+    cursor: zoom-in;
+    transition:
+        transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-before,
+    &.is-after {
+        cursor: pointer;
+        opacity: 0.55;
+        filter: blur(2px);
     }
 
-    .no-print {
-        display: none !important;
+    &.is-before {
+        transform: translateX(6%) scale(0.82);
     }
 
+    &.is-after {
+        transform: translateX(-6%) scale(0.82);
+    }
+
+    @media (hover: hover) {
+        &.is-before:hover,
+        &.is-after:hover {
+            opacity: 0.85;
+        }
+    }
+}
+
+/* An enlarged project image. It covers the whole screen, so the page behind it must not scroll. */
+@utility image-dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background-color: var(--bg-ground);
+    opacity: 0;
+    scale: 0.97;
+    transition:
+        opacity 350ms cubic-bezier(0.16, 1, 0.3, 1),
+        scale 350ms cubic-bezier(0.16, 1, 0.3, 1),
+        overlay 350ms allow-discrete,
+        display 350ms allow-discrete;
+
+    &[open] {
+        opacity: 1;
+        scale: 1;
+
+        @starting-style {
+            opacity: 0;
+            scale: 0.97;
+        }
+    }
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+/* A project card growing into its page, and shrinking back. */
+::view-transition-group(project-page),
+::view-transition-group(project-image) {
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-group(project-page) {
+    overflow: clip;
+    border-radius: var(--radius-card);
+}
+
+::view-transition-old(project-page),
+::view-transition-new(project-page),
+::view-transition-old(project-image),
+::view-transition-new(project-image) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* The old view stays solid underneath while the new one fades in. The browser's own fade brightens both. */
+::view-transition-old(project-page),
+::view-transition-old(project-image) {
+    animation: none;
+}
+
+::view-transition-new(project-page),
+::view-transition-new(project-image) {
+    animation: morph-in 220ms ease-out both;
+}
+
+@keyframes morph-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Added by the v-reveal directive, which skips it when reduced motion is preferred. */
+@media screen {
     .reveal {
-        opacity: 1 !important;
-        transform: none !important;
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    .reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--reveal-order, 0) * 110ms);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .satin-card:hover {
+        transform: none;
     }
 }

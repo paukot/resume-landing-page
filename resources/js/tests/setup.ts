@@ -1,35 +1,28 @@
-import { vi } from 'vitest';
-import { config } from '@vue/test-utils';
-import { reveal, spotlight } from '@/lib/directives';
+import { afterEach, vi } from 'vitest';
+import { enableAutoUnmount } from '@vue/test-utils';
 
-config.global.directives = { reveal, spotlight };
+enableAutoUnmount(afterEach);
 
-// Mock window.matchMedia
-Object.defineProperty(window, 'matchMedia', {
-    writable: true,
-    value: vi.fn().mockImplementation((query: string) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-    })),
+Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: { writeText: vi.fn() },
 });
 
-// Mock IntersectionObserver
-class MockIntersectionObserver {
+// Browser APIs jsdom lacks.
+HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+};
+
+// Without a 2D context the hero animation stays off.
+HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never;
+
+window.matchMedia = vi.fn(() => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+})) as never;
+
+window.IntersectionObserver = class {
     observe = vi.fn();
-    unobserve = vi.fn();
     disconnect = vi.fn();
-}
-
-Object.defineProperty(window, 'IntersectionObserver', {
-    writable: true,
-    value: MockIntersectionObserver,
-});
-
-// Mock element.scrollIntoView
-Element.prototype.scrollIntoView = vi.fn();
+} as never;

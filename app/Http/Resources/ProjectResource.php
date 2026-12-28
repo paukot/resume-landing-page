@@ -3,12 +3,15 @@
 namespace App\Http\Resources;
 
 use App\Models\Project;
+use App\Services\TextRenderer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
-/** @mixin Project */
+/**
+ * Matches `Project` in resources/js/types/portfolio.ts.
+ *
+ * @mixin Project
+ */
 class ProjectResource extends JsonResource
 {
     /**
@@ -16,33 +19,20 @@ class ProjectResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $locale = session('locale');
-
-        $highlights = collect($this->highlights ?? [])->select($locale)->flatten()->toArray();
-
-        $galleryUrls = collect($this->gallery ?? [])
-            ->filter()
-            ->map(fn (string $path) => Storage::disk('public')->url($path))
-            ->values()
-            ->all();
-
-        $rawContent = $this->getTranslation('content', $locale);
-        $content = filled($rawContent) ? trim(Str::markdown((string) $rawContent)) : null;
+        $text = app(TextRenderer::class);
 
         return [
             'id' => $this->id,
-            'title' => $this->getTranslation('title', $locale),
-            'tagline' => $this->getTranslation('tagline', $locale),
-            'category' => $this->getTranslation('category', $locale),
-            'description' => $this->getTranslation('description', $locale),
-            'content' => $content,
-            'coverImageUrl' => filled($this->cover_image) ? Storage::disk('public')->url($this->cover_image) : null,
-            'galleryUrls' => $galleryUrls,
-            'highlights' => $highlights,
-            'technologies' => $this->technologies ?? [],
-            'liveUrl' => $this->when(filled($this->live_url), $this->live_url),
-            'githubUrl' => $this->when(filled($this->github_url), $this->github_url),
-            'featured' => (bool) $this->featured,
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'summary' => $text->richText($this->summary),
+            'description' => $text->richText($this->description),
+            'e2eNote' => $text->richText($this->e2e_note),
+            'tags' => $this->tags ?? [],
+            'images' => $this->publicImages(),
+            'appRepoUrl' => $this->app_repo_url,
+            'e2eRepoUrl' => $this->e2e_repo_url,
+            'liveDemoUrl' => $this->live_demo_url,
         ];
     }
 }

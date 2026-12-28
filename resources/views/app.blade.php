@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') === 'dark'])>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#191724">
 
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,22 +13,22 @@
 
     @fonts
 
-    <script>
-        // Load black theme before vue loads it to ensure
-        // white screen won't flash on browser refresh due to delay
-        (function () {
-            let saved = localStorage.getItem('theme');
-            let prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-            if (saved === 'dark' || (!saved && prefersDark)) {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-    </script>
-
     @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
     <x-inertia::head>
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $metaTitle ?? config('app.name') }}</title>
+        @isset($metaDescription)
+            <meta name="description" content="{{ $metaDescription }}">
+            <meta property="og:description" content="{{ $metaDescription }}">
+        @endisset
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ $siteName ?? config('app.name') }}">
+        <meta property="og:title" content="{{ $metaTitle ?? config('app.name') }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('share-preview.png') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="{{ $metaTitle ?? config('app.name') }}">
+        <meta name="twitter:card" content="summary_large_image">
     </x-inertia::head>
 </head>
 <body class="font-sans antialiased">

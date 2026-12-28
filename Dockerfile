@@ -6,7 +6,7 @@
 FROM serversideup/php:8.5-frankenphp-alpine AS vendor
 
 USER root
-RUN install-php-extensions intl \
+RUN install-php-extensions intl gd \
     && (php -m | grep -qi '^pdo_sqlite$' || install-php-extensions pdo_sqlite) \
     && apk add --no-cache sqlite
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

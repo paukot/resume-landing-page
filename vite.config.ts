@@ -3,7 +3,7 @@ import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { bunny, local } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -12,8 +12,21 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600, 700],
+                bunny('DM Sans', { weights: [400, 500] }),
+                bunny('JetBrains Mono', { weights: [400] }),
+                // The "full" files carry the SOFT and optical size axes.
+                local('Fraunces', {
+                    variants: [
+                        {
+                            src: 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2',
+                            weight: 400,
+                        },
+                        {
+                            src: 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2',
+                            weight: 400,
+                            style: 'italic',
+                        },
+                    ],
                 }),
             ],
         }),

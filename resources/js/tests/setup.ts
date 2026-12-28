@@ -8,7 +8,12 @@ Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: vi.fn() },
 });
 
-// Browser APIs jsdom lacks. Without a 2D context the hero animation stays off.
+// Browser APIs jsdom lacks.
+HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+};
+
+// Without a 2D context the hero animation stays off.
 HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never;
 
 window.matchMedia = vi.fn(() => ({

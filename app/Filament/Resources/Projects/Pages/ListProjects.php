@@ -3,20 +3,17 @@
 namespace App\Filament\Resources\Projects\Pages;
 
 use App\Filament\Resources\Projects\ProjectResource;
-use App\Models\Project;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ManageRecords;
+use Filament\Resources\Pages\ListRecords;
 
-class ManageProjects extends ManageRecords
+class ListProjects extends ListRecords
 {
     protected static string $resource = ProjectResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()->mutateDataUsing(fn (array $data): array => $data + [
-                'sort_order' => (int) Project::max('sort_order') + 1,
-            ]),
+            CreateAction::make(),
         ];
     }
 }

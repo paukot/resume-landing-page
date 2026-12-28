@@ -23,7 +23,7 @@
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="{{ $siteName ?? config('app.name') }}">
         <meta property="og:title" content="{{ $metaTitle ?? config('app.name') }}">
-        <meta property="og:url" content="{{ url('/') }}">
+        <meta property="og:url" content="{{ url()->current() }}">
         <meta property="og:image" content="{{ asset('share-preview.png') }}">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">

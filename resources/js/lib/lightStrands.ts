@@ -11,6 +11,27 @@ export interface StrandColors {
     end: string;
 }
 
+export function strandColors(): StrandColors {
+    const styles = getComputedStyle(document.documentElement);
+
+    return {
+        start: styles.getPropertyValue('--ink-secondary'),
+        middle: styles.getPropertyValue('--accent-rose'),
+        end: styles.getPropertyValue('--ink-primary'),
+    };
+}
+
+/** Matches the canvas resolution to its size on the page, so the strands stay sharp. */
+export function fitCanvas(
+    canvas: HTMLCanvasElement,
+    context: CanvasRenderingContext2D,
+): void {
+    const ratio = Math.min(window.devicePixelRatio, 2);
+    canvas.width = Math.round(canvas.clientWidth * ratio);
+    canvas.height = Math.round(canvas.clientHeight * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
 /**
  * Draws one frame of a ribbon made of fine strands. Every strand is a sine wave with its own height but
  * shared zero crossings, so the ribbon fans out and pinches together at regular points.

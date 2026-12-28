@@ -2,11 +2,11 @@
 import ProjectCard from '@/components/ProjectCard.vue';
 import SectionHeading from '@/components/SectionHeading.vue';
 import { vReveal } from '@/lib/reveal';
-import type { Project } from '@/types/portfolio';
+import type { ProjectSummary } from '@/types/portfolio';
 
 defineProps<{
     heading: string;
-    projects: Project[];
+    projects: ProjectSummary[];
 }>();
 </script>
 

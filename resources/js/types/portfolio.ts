@@ -19,13 +19,28 @@ export interface PageContent {
     linkedinUrl: string | null;
 }
 
-/** `summary` and `e2eNote` hold HTML sanitized by the server. */
-export interface Project {
+export interface ProjectImage {
+    url: string;
+    caption: string;
+    /** A tiny copy as a data URI, shown blurred until the image has loaded. */
+    preview: string | null;
+}
+
+/** What a project card shows. `summary` holds HTML sanitized by the server. */
+export interface ProjectSummary {
     id: number;
+    slug: string;
     title: string;
     summary: string | null;
-    e2eNote: string | null;
     tags: string[];
+    cover: ProjectImage | null;
+}
+
+/** `summary`, `description` and `e2eNote` hold HTML sanitized by the server. */
+export interface Project extends Omit<ProjectSummary, 'cover'> {
+    description: string | null;
+    e2eNote: string | null;
+    images: ProjectImage[];
     appRepoUrl: string | null;
     e2eRepoUrl: string | null;
     liveDemoUrl: string | null;

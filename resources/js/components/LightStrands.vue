@@ -2,7 +2,12 @@
 import IconPause from '@/components/icons/IconPause.vue';
 import IconPlay from '@/components/icons/IconPlay.vue';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { drawLightStrands, type StrandColors } from '@/lib/lightStrands';
+import {
+    drawLightStrands,
+    fitCanvas,
+    strandColors,
+    type StrandColors,
+} from '@/lib/lightStrands';
 
 const canvas = ref<HTMLCanvasElement | null>(null);
 const paused = ref(false);
@@ -48,10 +53,7 @@ const resize = () => {
     if (!context || !canvas.value) {
         return;
     }
-    const ratio = Math.min(window.devicePixelRatio, 2);
-    canvas.value.width = Math.round(canvas.value.clientWidth * ratio);
-    canvas.value.height = Math.round(canvas.value.clientHeight * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    fitCanvas(canvas.value, context);
     draw();
 };
 
@@ -61,12 +63,7 @@ onMounted(() => {
         return;
     }
 
-    const styles = getComputedStyle(document.documentElement);
-    colors = {
-        start: styles.getPropertyValue('--ink-secondary'),
-        middle: styles.getPropertyValue('--accent-rose'),
-        end: styles.getPropertyValue('--ink-primary'),
-    };
+    colors = strandColors();
 
     reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     reducedMotion.addEventListener('change', followMotionPreference);

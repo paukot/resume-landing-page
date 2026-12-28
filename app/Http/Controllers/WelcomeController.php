@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\PageContentResource;
-use App\Http\Resources\ProjectResource;
+use App\Http\Resources\ProjectCardResource;
 use App\Models\PageContent;
 use App\Models\Project;
 use Inertia\Inertia;
@@ -16,8 +16,9 @@ class WelcomeController extends Controller
         $content = PageContent::current();
 
         return Inertia::render('Welcome', [
+            'title' => $content->meta_title,
             'content' => PageContentResource::make($content)->resolve(),
-            'projects' => ProjectResource::collection(Project::query()->published()->get())->resolve(),
+            'projects' => ProjectCardResource::collection(Project::query()->published()->get())->resolve(),
         ])->withViewData([
             'siteName' => $content->name,
             'metaTitle' => $content->meta_title,

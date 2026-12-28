@@ -23,10 +23,13 @@ class ProjectResource extends JsonResource
 
         return [
             'id' => $this->id,
+            'slug' => $this->slug,
             'title' => $this->title,
             'summary' => $text->richText($this->summary),
+            'description' => $text->richText($this->description),
             'e2eNote' => $text->richText($this->e2e_note),
             'tags' => $this->tags ?? [],
+            'images' => $this->publicImages(),
             'appRepoUrl' => $this->app_repo_url,
             'e2eRepoUrl' => $this->e2e_repo_url,
             'liveDemoUrl' => $this->live_demo_url,

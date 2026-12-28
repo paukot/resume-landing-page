@@ -1,4 +1,4 @@
-import type { PageContent, Project } from '@/types/portfolio';
+import type { PageContent, Project, ProjectSummary } from '@/types/portfolio';
 
 export const makeContent = (
     overrides: Partial<PageContent> = {},
@@ -18,10 +18,32 @@ export const makeContent = (
     ...overrides,
 });
 
-export const makeProject = (overrides: Partial<Project> = {}): Project => ({
+export const makeImages = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+        url: `/storage/${index + 1}.jpg`,
+        caption: `Image ${index + 1}`,
+        preview: 'data:image/webp;base64,AA==',
+    }));
+
+export const makeProjectSummary = (
+    overrides: Partial<ProjectSummary> = {},
+): ProjectSummary => ({
     id: 1,
+    slug: 'example-app',
     title: 'Example App',
     summary: '<p>Summary.</p>',
+    tags: ['Laravel', 'Playwright'],
+    cover: makeImages(1)[0],
+    ...overrides,
+});
+
+export const makeProject = (overrides: Partial<Project> = {}): Project => ({
+    id: 1,
+    slug: 'example-app',
+    title: 'Example App',
+    summary: '<p>Summary.</p>',
+    description: '<p>The longer story.</p>',
+    images: makeImages(3),
     e2eNote: '<p>Covers checkout.</p>',
     tags: ['Laravel', 'Playwright'],
     appRepoUrl: 'https://github.com/example/app',

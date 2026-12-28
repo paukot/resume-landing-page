@@ -2,6 +2,9 @@
 
 /* Soft Dusk tokens. Source of truth: DESIGN.md */
 :root {
+    /* Width of the main image on a project page. */
+    --slide: min(80vw, 860px, 62svh * 16 / 9);
+
     --bg-ground: #191724;
     --bg-surface: #1f1d2e;
     --bg-elevated: #26233a;
@@ -26,6 +29,7 @@
     --color-ink-muted: var(--ink-muted);
     --color-soft: var(--border-soft);
     --color-rose: var(--accent-rose);
+    --color-pass: var(--accent-pass);
 
     /* Defined by the @fonts directive (see vite.config.ts). */
     --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -139,6 +143,7 @@
     box-shadow: var(--satin-highlight);
     transition:
         transform var(--ease-silk),
+        scale var(--ease-silk),
         border-color var(--ease-silk);
 
     @media (hover: hover) {
@@ -166,6 +171,12 @@
 
     &:active {
         scale: 0.96;
+    }
+
+    &[aria-disabled='true'] {
+        opacity: 0.4;
+        cursor: default;
+        scale: none;
     }
 
     &:focus-visible {
@@ -267,6 +278,119 @@
     & blockquote {
         color: var(--ink-primary);
         font-style: italic;
+    }
+}
+
+/* The active image sits in the middle at full size. Its neighbours are smaller, softer and tucked in beside it. */
+@utility gallery-track {
+    display: flex;
+    width: max-content;
+    margin-left: calc(50% - var(--slide) / 2);
+    translate: calc(var(--active) * var(--slide) * -1 + var(--dragged)) 0;
+    transition: translate 700ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-dragged {
+        transition: none;
+    }
+}
+
+@utility gallery-slide {
+    width: var(--slide);
+    flex-shrink: 0;
+    cursor: zoom-in;
+    transition:
+        transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-before,
+    &.is-after {
+        cursor: pointer;
+        opacity: 0.55;
+        filter: blur(2px);
+    }
+
+    &.is-before {
+        transform: translateX(6%) scale(0.82);
+    }
+
+    &.is-after {
+        transform: translateX(-6%) scale(0.82);
+    }
+
+    @media (hover: hover) {
+        &.is-before:hover,
+        &.is-after:hover {
+            opacity: 0.85;
+        }
+    }
+}
+
+/* An enlarged project image. It covers the whole screen, so the page behind it must not scroll. */
+@utility image-dialog {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background-color: var(--bg-ground);
+    opacity: 0;
+    scale: 0.97;
+    transition:
+        opacity 350ms cubic-bezier(0.16, 1, 0.3, 1),
+        scale 350ms cubic-bezier(0.16, 1, 0.3, 1),
+        overlay 350ms allow-discrete,
+        display 350ms allow-discrete;
+
+    &[open] {
+        opacity: 1;
+        scale: 1;
+
+        @starting-style {
+            opacity: 0;
+            scale: 0.97;
+        }
+    }
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+/* A project card growing into its page, and shrinking back. */
+::view-transition-group(project-page),
+::view-transition-group(project-image) {
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-group(project-page) {
+    overflow: clip;
+    border-radius: var(--radius-card);
+}
+
+::view-transition-old(project-page),
+::view-transition-new(project-page),
+::view-transition-old(project-image),
+::view-transition-new(project-image) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* The old view stays solid underneath while the new one fades in. The browser's own fade brightens both. */
+::view-transition-old(project-page),
+::view-transition-old(project-image) {
+    animation: none;
+}
+
+::view-transition-new(project-page),
+::view-transition-new(project-image) {
+    animation: morph-in 220ms ease-out both;
+}
+
+@keyframes morph-in {
+    from {
+        opacity: 0;
     }
 }
 

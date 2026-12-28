@@ -6,12 +6,15 @@ import ProjectsSection from '@/components/ProjectsSection.vue';
 import SiteFooter from '@/components/SiteFooter.vue';
 import SiteNav from '@/components/SiteNav.vue';
 import { easedJump } from '@/lib/easedJump';
-import type { PageContent, Project } from '@/types/portfolio';
+import type { PageContent, ProjectSummary } from '@/types/portfolio';
 
-defineProps<{
+const props = defineProps<{
+    title: string;
     content: PageContent;
-    projects: Project[];
+    projects: ProjectSummary[];
 }>();
+
+document.title = props.title;
 </script>
 
 <template>

@@ -108,7 +108,10 @@ onUnmounted(() => {
                     "
                     @click="paused = !paused"
                 >
-                    <component :is="paused ? IconPlay : IconPause" />
+                    <component
+                        :is="paused ? IconPlay : IconPause"
+                        class="size-7"
+                    />
                 </button>
             </div>
         </div>

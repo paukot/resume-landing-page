@@ -17,7 +17,7 @@ use Filament\Support\Icons\Heroicon;
 
 class PageContentResource extends Resource
 {
-    private const string EMPHASIS_HINT = 'Put *asterisks* around the words to show in rose italics.';
+    private const string EMPHASIS_HINT = 'Put *asterisks* around the words to show in vermilion italics.';
 
     protected static ?string $model = PageContent::class;
 

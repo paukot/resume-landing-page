@@ -36,7 +36,7 @@ describe('Project', () => {
             tags: [],
         });
 
-        expect(wrapper.text()).not.toContain('Live Demo');
+        expect(wrapper.text()).not.toContain('Live demo');
         expect(wrapper.text()).not.toContain('Playwright E2E');
         expect(wrapper.text()).not.toContain('Stack');
         expect(wrapper.find('[aria-label="About the project"]').exists()).toBe(

@@ -16,7 +16,7 @@ export function strandColors(): StrandColors {
 
     return {
         start: styles.getPropertyValue('--ink-secondary'),
-        middle: styles.getPropertyValue('--accent-rose'),
+        middle: styles.getPropertyValue('--accent-vermilion'),
         end: styles.getPropertyValue('--ink-primary'),
     };
 }

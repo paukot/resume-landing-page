@@ -1,20 +1,20 @@
 @import 'tailwindcss';
 
-/* Soft Dusk tokens. Source of truth: DESIGN.md */
+/* Ink and Vermilion tokens. Source of truth: DESIGN.md */
 :root {
     /* Width of the main image on a project page. */
     --slide: min(80vw, 860px, 62svh * 16 / 9);
 
-    --bg-ground: #191724;
-    --bg-surface: #1f1d2e;
-    --bg-elevated: #26233a;
-    --ink-primary: #eae6f5;
-    --ink-secondary: #a6a0c2;
-    /* 4.06:1 on the ground colour, so decorative punctuation only. */
-    --ink-muted: #7b7596;
-    --border-soft: rgba(234, 230, 245, 0.08);
-    --border-hover: rgba(235, 188, 186, 0.28);
-    --accent-rose: #ebbcba;
+    --bg-ground: #14171c;
+    --bg-surface: #1d2128;
+    --bg-elevated: #272c35;
+    --ink-primary: #eceae4;
+    --ink-secondary: #a0a6b0;
+    /* 4.21:1 on the ground colour, so decorative punctuation only. */
+    --ink-muted: #747b87;
+    --border-soft: rgba(236, 234, 228, 0.08);
+    --border-hover: rgba(255, 122, 89, 0.28);
+    --accent-vermilion: #ff7a59;
     --accent-pass: #9ee0b8;
     --satin-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     --ease-silk: 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -28,7 +28,7 @@
     --color-ink-soft: var(--ink-secondary);
     --color-ink-muted: var(--ink-muted);
     --color-soft: var(--border-soft);
-    --color-rose: var(--accent-rose);
+    --color-vermilion: var(--accent-vermilion);
     --color-pass: var(--accent-pass);
 
     /* Defined by the @fonts directive (see vite.config.ts). */
@@ -75,7 +75,7 @@
 
     ::selection {
         color: var(--bg-ground);
-        background-color: var(--accent-rose);
+        background-color: var(--accent-vermilion);
     }
 }
 
@@ -90,7 +90,7 @@
     /* inline-block keeps hyphenated phrases such as "end-to-end" on one line. */
     & em {
         display: inline-block;
-        color: var(--accent-rose);
+        color: var(--accent-vermilion);
         font-style: italic;
         /* WONK 0 swaps the curled b, d, h, k and l, whose hooks hang over the next letter, for straight ones. */
         font-variation-settings:
@@ -186,10 +186,14 @@
 
 @utility btn-primary {
     color: var(--bg-ground);
-    background-color: var(--accent-rose);
+    background-color: var(--accent-vermilion);
 
     &:hover {
-        background-color: color-mix(in srgb, var(--accent-rose), white 18%);
+        background-color: color-mix(
+            in srgb,
+            var(--accent-vermilion),
+            white 18%
+        );
     }
 }
 
@@ -210,7 +214,7 @@
     transition: color var(--ease-silk);
 
     &:hover {
-        color: var(--accent-rose);
+        color: var(--accent-vermilion);
     }
 }
 
@@ -240,12 +244,12 @@
     & a {
         color: var(--ink-primary);
         text-decoration: underline;
-        text-decoration-color: var(--accent-rose);
+        text-decoration-color: var(--accent-vermilion);
         text-underline-offset: 0.2em;
     }
 
     & a:hover {
-        color: var(--accent-rose);
+        color: var(--accent-vermilion);
     }
 
     & code {

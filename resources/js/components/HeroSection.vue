@@ -28,9 +28,9 @@ defineProps<{
             </p>
             <div class="mt-10 flex flex-wrap gap-3">
                 <a v-if="hasProjects" href="#projects" class="btn btn-primary"
-                    >View Projects</a
+                    >View projects</a
                 >
-                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                <a href="#contact" class="btn btn-secondary">Contact me</a>
             </div>
         </div>
     </section>

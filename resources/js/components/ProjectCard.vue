@@ -65,7 +65,7 @@ onMounted(() => {
                 />
                 <p
                     aria-hidden="true"
-                    class="mt-6 inline-flex items-center gap-2 text-link group-hover:text-rose"
+                    class="mt-6 inline-flex items-center gap-2 text-link group-hover:text-vermilion"
                 >
                     View project
                     <IconArrowRight class="size-3.5" />

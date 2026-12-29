@@ -16,12 +16,12 @@ defineProps<{
         aria-labelledby="projects-heading"
         class="page-frame section-gap"
     >
-        <SectionHeading v-reveal id="projects-heading" :html="heading" />
+        <SectionHeading id="projects-heading" :html="heading" />
         <ul class="mt-8 grid gap-6 md:mt-10 md:grid-cols-2">
             <li
                 v-for="(project, index) in projects"
                 :key="project.id"
-                v-reveal="(index % 2) + 1"
+                v-reveal="index % 2"
             >
                 <ProjectCard :project="project" />
             </li>

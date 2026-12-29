@@ -59,7 +59,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
         <header class="page-frame py-6 md:py-8">
             <a
                 :href="home.url()"
-                class="font-medium text-ink hover:text-rose"
+                class="font-medium text-ink hover:text-vermilion"
                 @click.exact.prevent="closeProject"
                 >{{ name }}</a
             >
@@ -82,17 +82,17 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
                     <ExternalLink
                         v-if="project.appRepoUrl"
                         :href="project.appRepoUrl"
-                        >App Repo</ExternalLink
+                        >App repo</ExternalLink
                     >
                     <ExternalLink
                         v-if="project.e2eRepoUrl"
                         :href="project.e2eRepoUrl"
-                        >E2E Suite</ExternalLink
+                        >E2E suite</ExternalLink
                     >
                     <ExternalLink
                         v-if="project.liveDemoUrl"
                         :href="project.liveDemoUrl"
-                        >Live Demo</ExternalLink
+                        >Live demo</ExternalLink
                     >
                 </div>
             </div>
